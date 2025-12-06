@@ -1,0 +1,140 @@
+# Simple Calculator (Flutter)
+
+A simple yet fully functional calculator app built with Flutter as part of **Chapter 2 – Simple Calculator** lab assignment.
+
+---
+![img.png](img.png)
+## 📌 Project Info
+
+- **Student:** Lê Xuân Trường
+- **Student ID:** 2224801030263
+- **Repository:** `flutter_calculator_-LeXuanTruong-`
+- **Framework:** Flutter
+- **Language:** Dart
+
+---
+
+## 🧮 Features
+![img_11.png](img_11.png)
+### UI & Layout
+- Material Design using `MaterialApp` and `ThemeData`.
+- Dark theme with primary background color `#2D3142`.
+- Calculator screen built with:
+    - A **display area** on top:
+        - Upper line: current **equation** (e.g. `5 + 3 =`)
+        - Lower line: current **result** / input (with horizontal scroll for long numbers)
+    - A **button grid** below using `Column` + `Row` + `Expanded`.
+
+### Buttons
+![img_10.png](img_10.png)
+The button layout follows the Figma design:
+
+- Row 1: `C`, `CE`, `%`, `÷`
+- Row 2: `7`, `8`, `9`, `×`
+- Row 3: `4`, `5`, `6`, `-`
+- Row 4: `1`, `2`, `3`, `+`
+- Row 5: `±`, `0`, `.`, `=`
+![img_1.png](img_1.png)
+Styling:
+- Number & operator buttons: rounded `ElevatedButton` (height ~64, radius 12).
+- Different colors for:
+    - **Accent operators** (`+`, `-`, `×`, `÷`, `=`): `#EF8354`
+    - **Utility buttons** (`C`, `CE`, `%`, `±`, `.`): grey tone
+    - **Text:** mainly white / white70.
+
+### Core Functionality
+
+The calculator supports:
+
+- Basic operations:
+    - Addition `+`
+    - Subtraction `-`
+    - Multiplication `×`
+    - Division `÷`
+- Percentage `%`
+- Toggle sign `±` (positive / negative)
+- Decimal point `.`
+- **C** – Clear all (reset equation and display)
+- **CE** – Clear current entry (only clear current input, keep equation context)
+- `=` – Evaluate the current expression.
+
+---
+
+## ⚙️ Edge Cases Handling
+
+The app is designed to handle common edge cases:
+
+1. **Multiple decimal points in one number**  
+   → Prevents entering `3.5.2`. Only one `.` is allowed per number.
+
+2. **Division by zero**
+    - Example: `5 ÷ 0 =`
+    - Display: `Error` (or similar)
+    - The app does **not** crash.
+
+3. **Very long numbers**
+    - Long results are **horizontally scrollable** in the display area,  
+      or limited to avoid UI overflow.
+
+4. **Consecutive operation presses**
+    - Example: `5 + + + 3`
+    - The last operator replaces the previous one  
+      → equation becomes `5 + 3`, not an invalid expression.
+
+5. **Pressing `=` without a complete equation**
+    - Safely ignored or treated as no-op (does not crash the app).
+
+---
+
+## 🧪 Test Scenarios
+
+The following test cases are used to verify correctness:
+
+1. **Basic operations – 5 + 3 = 8**
+    - Input: `C`, `5`, `+`, `3`, `=`
+    - Expected:
+        - Display: `8`
+        - Equation: `5 + 3 =`
+![img_6.png](img_6.png)
+2. **Decimal operations – 3.5 × 2 = 7**
+    - Input: `C`, `3`, `.`, `5`, `×`, `2`, `=`
+    - Expected:
+        - Display: `7` (or `7.0` but formatted to `7`)
+        - Equation: `3.5 × 2 =`
+![img_7.png](img_7.png)
+3. **Negative numbers – -5 + 3 = -2**
+    - Input: `C`, `5`, `±`, `+`, `3`, `=`
+    - Expected:
+        - Display: `-2`
+        - Equation: `-5 + 3 =`
+![img_8.png](img_8.png)
+4. **Division by zero**
+    - Input: `C`, `5`, `÷`, `0`, `=`
+    - Expected:
+        - Display: `Error`
+        - Equation: `5 ÷ 0 =`
+        - App must not crash.
+![img_9.png](img_9.png)
+5. **Clear functionality (C)**
+    - Pressing `C` resets:
+        - Display to `0`
+        - Equation to empty.
+
+6. **CE functionality**
+    - `CE` clears **only the current entry**, keeping the previous equation context.
+![img_5.png](img_5.png)
+7. **Chain operations – 5 + 3 × 2 = 16**
+    - Input: `C`, `5`, `+`, `3`, `×`, `2`, `=`
+    - Expected:
+        - Display: `16`
+        - Equation: `5 + 3 × 2 =` (implementation detail may vary).
+
+---
+![img_2.png](img_2.png)
+## 🏗️ Project Structure (simplified)
+![img_3.png](img_3.png)
+![img_4.png](img_4.png)
+```bash
+lib/
+  main.dart        # Entry point, MaterialApp, theme, CalculatorScreen
+  # (Add more files if you split UI/logic)
